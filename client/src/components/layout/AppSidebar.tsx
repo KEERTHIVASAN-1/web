@@ -11,7 +11,6 @@ import {
   Users2,
   MessageSquare,
   Bell,
-  Settings,
   UtensilsCrossed,
   LogOut,
   ChevronLeft,
@@ -35,7 +34,7 @@ interface NavItem {
 }
 
 const adminNavItems: NavItem[] = [
-  { title: "Dashboard", href: "/admin", icon: LayoutDashboard },
+  { title: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
   { title: "Students", href: "/admin/students", icon: Users },
   { title: "Wardens", href: "/admin/wardens", icon: UserCog },
   { title: "Rooms", href: "/admin/rooms", icon: Building2 },
@@ -46,21 +45,19 @@ const adminNavItems: NavItem[] = [
   { title: "Complaints", href: "/admin/complaints", icon: MessageSquare },
   { title: "Mess Menu", href: "/admin/mess", icon: UtensilsCrossed },
   { title: "Notifications", href: "/admin/notifications", icon: Bell },
-  { title: "Settings", href: "/admin/settings", icon: Settings },
 ];
 
 const wardenNavItems: NavItem[] = [
-  { title: "Dashboard", href: "/warden", icon: LayoutDashboard },
+  { title: "Dashboard", href: "/warden/dashboard", icon: LayoutDashboard },
   { title: "Attendance", href: "/warden/attendance", icon: CalendarCheck },
   { title: "Students", href: "/warden/students", icon: Users },
   { title: "Leaves", href: "/warden/leaves", icon: ClipboardList },
   { title: "Visitors", href: "/warden/visitors", icon: Users2 },
   { title: "Mess Menu", href: "/warden/mess", icon: UtensilsCrossed },
-  { title: "Notifications", href: "/warden/notifications", icon: Bell },
 ];
 
 const studentNavItems: NavItem[] = [
-  { title: "Dashboard", href: "/student", icon: Home },
+  { title: "Dashboard", href: "/student/dashboard", icon: Home },
   { title: "My Room", href: "/student/room", icon: Building2 },
   { title: "Attendance", href: "/student/attendance", icon: CalendarCheck },
   { title: "Fees", href: "/student/fees", icon: DollarSign },
@@ -68,7 +65,6 @@ const studentNavItems: NavItem[] = [
   { title: "Visitors", href: "/student/visitors", icon: History },
   { title: "Complaints", href: "/student/complaints", icon: MessageSquare },
   { title: "Mess Menu", href: "/student/mess", icon: UtensilsCrossed },
-  { title: "Notifications", href: "/student/notifications", icon: Bell },
   { title: "Profile", href: "/student/profile", icon: FileText },
 ];
 
@@ -96,7 +92,7 @@ export function AppSidebar() {
 
   const handleLogout = () => {
     logout();
-    window.location.href = "/login";
+    window.location.href = "/";
   };
 
   const sidebarContent = (
