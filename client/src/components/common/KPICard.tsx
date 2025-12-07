@@ -10,12 +10,14 @@ interface KPICardProps {
   trend?: {
     value: number;
     isPositive: boolean;
-  };
+  } | "up" | "down" | "neutral";
+  description?: string;
   className?: string;
   iconClassName?: string;
+  [key: string]: any;
 }
 
-export function KPICard({ title, value, icon: Icon, trend, className, iconClassName }: KPICardProps) {
+export function KPICard({ title, value, icon: Icon, trend, description, className, iconClassName, ...rest }: KPICardProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -23,7 +25,7 @@ export function KPICard({ title, value, icon: Icon, trend, className, iconClassN
       whileHover={{ y: -2 }}
       transition={{ duration: 0.2 }}
     >
-      <Card className={cn("hover-elevate", className)}>
+      <Card className={cn("hover-elevate", className)} {...rest}>
         <CardContent className="p-6">
           <div className="flex items-start justify-between gap-4">
             <div className="flex flex-col gap-1">
@@ -31,9 +33,18 @@ export function KPICard({ title, value, icon: Icon, trend, className, iconClassN
                 {title}
               </span>
               <span className="text-2xl font-bold text-foreground">{value}</span>
+              {description && (
+                <span className="text-xs text-muted-foreground">{description}</span>
+              )}
               {trend && (
                 <div className="flex items-center gap-1 mt-1">
-                  {trend.isPositive ? (
+                  {typeof trend === "string"
+                    ? trend === "up" 
+                      ? (<TrendingUp className="w-3 h-3 text-green-500" />)
+                      : trend === "down"
+                        ? (<TrendingDown className="w-3 h-3 text-red-500" />)
+                        : null
+                    : trend.isPositive ? (
                     <TrendingUp className="w-3 h-3 text-green-500" />
                   ) : (
                     <TrendingDown className="w-3 h-3 text-red-500" />
@@ -41,10 +52,12 @@ export function KPICard({ title, value, icon: Icon, trend, className, iconClassN
                   <span
                     className={cn(
                       "text-xs font-medium",
-                      trend.isPositive ? "text-green-500" : "text-red-500"
+                      typeof trend === "string"
+                        ? (trend === "up" ? "text-green-500" : trend === "down" ? "text-red-500" : "text-muted-foreground")
+                        : (trend.isPositive ? "text-green-500" : "text-red-500")
                     )}
                   >
-                    {trend.value}%
+                    {typeof trend === "string" ? undefined : `${trend.value}%`}
                   </span>
                 </div>
               )}

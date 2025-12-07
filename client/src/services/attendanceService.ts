@@ -13,9 +13,13 @@ export const attendanceService = {
     return records;
   },
   
-  async getByStudent(studentId: string): Promise<Attendance[]> {
+  async getByStudent(studentId: string, month?: string): Promise<Attendance[]> {
     await delay(400);
-    return attendanceRecords.filter(a => a.studentId === studentId || a.studentIdNumber === studentId);
+    let records = attendanceRecords.filter(a => a.studentId === studentId || a.studentIdNumber === studentId);
+    if (month) {
+      records = records.filter(a => a.date.startsWith(month));
+    }
+    return records;
   },
   
   async getStudentsForAttendance(block: Block, date: string): Promise<AttendanceRecord[]> {

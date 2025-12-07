@@ -159,7 +159,7 @@ export default function NotificationsPage() {
           {getTargetIcon(n.targetType)}
           <span className="text-sm">{TARGET_LABELS[n.targetType]}</span>
           {n.targetBlock && (
-            <Badge variant="outline" size="sm">Block {n.targetBlock}</Badge>
+            <Badge variant="outline">Block {n.targetBlock}</Badge>
           )}
         </div>
       ),

@@ -13,6 +13,7 @@ export const complaintService = {
     block?: Block;
     status?: ComplaintStatus;
     search?: string;
+    studentId?: string;
   }): Promise<PaginatedResponse<Complaint>> {
     await delay(400);
     
@@ -34,6 +35,11 @@ export const complaintService = {
         c.studentName.toLowerCase().includes(search) ||
         c.title.toLowerCase().includes(search)
       );
+    }
+
+    if (params?.studentId) {
+      const sid = params.studentId;
+      filtered = filtered.filter(c => c.studentId === sid || c.studentIdNumber === sid);
     }
     
     filtered.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());

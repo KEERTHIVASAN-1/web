@@ -12,6 +12,7 @@ export const leaveService = {
     block?: Block;
     status?: LeaveStatus;
     search?: string;
+    studentId?: string;
   }): Promise<PaginatedResponse<Leave>> {
     await delay(400);
     
@@ -31,6 +32,11 @@ export const leaveService = {
         l.studentIdNumber.toLowerCase().includes(search) ||
         l.studentName.toLowerCase().includes(search)
       );
+    }
+
+    if (params?.studentId) {
+      const sid = params.studentId;
+      filtered = filtered.filter(l => l.studentId === sid || l.studentIdNumber === sid);
     }
     
     const page = params?.page || 1;

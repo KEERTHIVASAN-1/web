@@ -12,6 +12,7 @@ export const visitorService = {
     block?: Block;
     date?: string;
     search?: string;
+    studentId?: string;
   }): Promise<PaginatedResponse<Visitor>> {
     await delay(400);
     
@@ -22,7 +23,12 @@ export const visitorService = {
     }
     
     if (params?.date) {
-      filtered = filtered.filter(v => v.createdAt.startsWith(params.date));
+      filtered = filtered.filter(v => v.createdAt.startsWith(params.date as string));
+    }
+
+    if (params?.studentId) {
+      const sid = params.studentId;
+      filtered = filtered.filter(v => v.studentId === sid || v.studentIdNumber === sid);
     }
     
     if (params?.search) {

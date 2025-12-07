@@ -12,6 +12,7 @@ export const feeService = {
     block?: Block;
     status?: FeeStatus;
     search?: string;
+    studentId?: string;
   }): Promise<PaginatedResponse<Fee>> {
     await delay(400);
     
@@ -31,6 +32,11 @@ export const feeService = {
         f.studentIdNumber.toLowerCase().includes(search) ||
         f.studentName.toLowerCase().includes(search)
       );
+    }
+
+    if (params?.studentId) {
+      const sid = params.studentId;
+      filtered = filtered.filter(f => f.studentId === sid || f.studentIdNumber === sid);
     }
     
     const page = params?.page || 1;
