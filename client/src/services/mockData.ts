@@ -75,7 +75,11 @@ blocks.forEach((block) => {
       createdAt: "2024-08-01",
     });
   }
+  console.log("Sample student login:");
+  console.log(mockStudents.find(s => s.status === "active")?.email);
+
 });
+
 
 export const mockFees: Fee[] = mockStudents.filter(s => s.status === "active").map((student, i) => ({
   id: `f-${i}`,
